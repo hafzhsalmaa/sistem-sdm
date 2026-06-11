@@ -1,0 +1,8 @@
+@extends('layouts.dashboard')
+
+@section('title', 'Penilaian Kinerja Divisi')
+
+@section('content')
+    <div class="mb-6 flex items-center justify-between"><div><h1 class="text-2xl font-semibold">Penilaian Kinerja {{ auth()->user()->divisi->nama }}</h1><p class="mt-1 text-sm text-slate-500">Kelola nilai hanya untuk anggota divisi Anda.</p></div><a href="{{ route('manajer.penilaian-kinerja.create') }}" class="rounded-xl bg-brand-800 px-4 py-2.5 text-sm font-semibold text-white">Input Nilai</a></div>
+    <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="w-full min-w-[750px] text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-400"><tr><th class="px-5 py-4">Karyawan</th><th class="px-5 py-4">Bulan</th><th class="px-5 py-4">Tahun</th><th class="px-5 py-4">Nilai</th><th class="px-5 py-4">Catatan</th><th class="px-5 py-4">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">@forelse($items as $item)<tr><td class="px-5 py-4">{{ $item->karyawan->kode }} - {{ $item->karyawan->nama }}</td><td class="px-5 py-4">{{ $item->periode->translatedFormat('F') }}</td><td class="px-5 py-4">{{ $item->periode->year }}</td><td class="px-5 py-4 font-semibold {{ $item->nilai_kinerja >= 90 ? 'text-brand-700' : '' }}">{{ $item->nilai_kinerja }}</td><td class="max-w-xs truncate px-5 py-4">{{ $item->catatan ?? '-' }}</td><td class="px-5 py-4"><a class="font-semibold text-sky-700" href="{{ route('manajer.penilaian-kinerja.edit', $item) }}">Edit</a></td></tr>@empty<tr><td colspan="6" class="px-5 py-12 text-center text-slate-400">Belum ada penilaian pada divisi ini.</td></tr>@endforelse</tbody></table></div><div class="border-t border-slate-100 p-4">{{ $items->links() }}</div></div>
+@endsection

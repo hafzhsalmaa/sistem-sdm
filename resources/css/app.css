@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-50: #fff1f4;
+    --color-brand-100: #ffe4ea;
+    --color-brand-200: #fecdd8;
+    --color-brand-600: #a51c3b;
+    --color-brand-700: #82152f;
+    --color-brand-800: #651127;
+    --color-brand-900: #4b0d1e;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-800 antialiased;
+    }
+}
+
+@layer components {
+    .form-input {
+        @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100;
+    }
+
+    .card {
+        @apply rounded-2xl border border-slate-100 bg-white shadow-sm;
+    }
+}
